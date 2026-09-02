@@ -9,7 +9,7 @@ import type {
   OpenClue,
   Team,
 } from "../types";
-import { cellKey, maxDailyDoubleWager, maxFinalWager } from "../types";
+import { cellKey, maxDailyDoubleWager } from "../types";
 
 const STORAGE_KEY = "yg-jeopardy-state-v1";
 const game = gameData as GameData;
@@ -298,8 +298,7 @@ export function useGameState() {
   const setFinalWager = useCallback((teamIndex: number, wager: number) => {
     setPersisted((prev) => {
       if (prev.finalWagersLocked) return prev;
-      const max = maxFinalWager(prev.teams[teamIndex].score);
-      const next = Math.min(Math.max(Math.round(wager) || 0, 0), max);
+      const next = Math.max(0, Number.isFinite(wager) ? Math.round(wager) : 0);
       const wagers = [...prev.finalWagers];
       wagers[teamIndex] = next;
       return { ...prev, finalWagers: wagers };

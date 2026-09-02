@@ -90,7 +90,7 @@
             "value": 600,
             "question": "Jesus performed his first recorded miracle by doing this.",
             "answer": "What is turning water into wine?",
-            "dailyDouble": true
+            "dailyDouble": false
           },
           {
             "value": 800,
@@ -113,7 +113,7 @@
             "value": 200,
             "question": "In the 2025 Minecraft movie, Jack Black plays this iconic blocky character.",
             "answer": "Who is Steve?",
-            "dailyDouble": false
+            "dailyDouble": true
           },
           {
             "value": 400,
@@ -195,7 +195,7 @@
             "value": 600,
             "question": "Benson Boone: “Please…”",
             "answer": "What is “Stay”?",
-            "dailyDouble": false
+            "dailyDouble": true
           },
           {
             "value": 800,
@@ -234,7 +234,7 @@
             "value": 1200,
             "question": "Placeholder clue for Category 7 at $1200. Replace this with your question.",
             "answer": "Placeholder answer for Category 7 $1200.",
-            "dailyDouble": true
+            "dailyDouble": false
           },
           {
             "value": 1600,
@@ -380,7 +380,7 @@
             "value": 1600,
             "question": "Placeholder clue for Category 11 at $1600. Replace this with your question.",
             "answer": "Placeholder answer for Category 11 $1600.",
-            "dailyDouble": true
+            "dailyDouble": false
           },
           {
             "value": 2000,
@@ -428,8 +428,8 @@
     ]
   },
   "finalJeopardy": {
-    "category": "Final Category",
-    "question": "Placeholder Final Jeopardy clue. Replace this with your question.",
-    "answer": "Placeholder Final Jeopardy answer."
+    "category": "Books of the Bible",
+    "question": "This Old Testament book never explicitly mentions God.",
+    "answer": "What is Esther?"
   }
 }

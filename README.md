@@ -31,7 +31,7 @@ Edit [`src/data/game.json`](src/data/game.json). Keep **6 categories** and **5 c
 
 - Jeopardy values: `$200, $400, $600, $800, $1000`
 - Double Jeopardy values: `$400, $800, $1200, $1600, $2000`
-- Set `"dailyDouble": true` on any clue (the starter file has 1 in round 1 and 2 in round 2)
+- Set `"dailyDouble": true` on any clue (round 1 currently has Daily Doubles on Movies $200 and Finish the Lyrics $600)
 
 Each clue looks like:
 

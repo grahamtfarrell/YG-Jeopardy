@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { formatMoney, maxFinalWager } from "../types";
 import type { FinalJeopardyData, FinalPhase, Judgment, Team } from "../types";
 
@@ -15,6 +16,38 @@ type FinalJeopardyProps = {
   onShowAnswer: (show: boolean) => void;
   onJudge: (teamIndex: number, judgment: Exclude<Judgment, null>) => void;
 };
+
+function WagerInput({
+  autoFocus,
+  disabled,
+  onChange,
+  value,
+}: {
+  autoFocus?: boolean;
+  disabled: boolean;
+  onChange: (value: number) => void;
+  value: number;
+}) {
+  const [text, setText] = useState(value ? String(value) : "");
+
+  return (
+    <input
+      autoFocus={autoFocus}
+      className="wager-input masked"
+      disabled={disabled}
+      inputMode="numeric"
+      onChange={(event) => {
+        const next = event.target.value.replace(/[^\d]/g, "");
+        setText(next);
+        onChange(next === "" ? 0 : Number(next));
+      }}
+      onFocus={(event) => event.currentTarget.select()}
+      placeholder="0"
+      type="text"
+      value={text}
+    />
+  );
+}
 
 export function FinalJeopardy({
   data,
@@ -78,15 +111,11 @@ export function FinalJeopardy({
               <div className="final-wager-card" key={team.name}>
                 <h3>{team.name}</h3>
                 <p>{formatMoney(team.score)}</p>
-                <input
-                  className="wager-input masked"
+                <WagerInput
+                  autoFocus={index === 0}
                   disabled={locked}
-                  inputMode="numeric"
-                  max={maxFinalWager(team.score)}
-                  min={0}
-                  onChange={(event) => onWager(index, Number(event.target.value))}
-                  type="number"
-                  value={wagers[index] || ""}
+                  onChange={(value) => onWager(index, value)}
+                  value={wagers[index] ?? 0}
                 />
                 <p className="max-hint">Max {formatMoney(maxFinalWager(team.score))}</p>
               </div>

@@ -259,6 +259,7 @@ input {
   justify-content: center;
   gap: 20px;
   padding: 12px 4vw;
+  overflow-y: auto;
 }
 
 .clue-text,
@@ -380,9 +381,8 @@ input {
   border-radius: 6px;
 }
 
-.wager-input.masked {
+.wager-input.masked:not(:focus) {
   -webkit-text-security: disc;
-  text-security: disc;
 }
 
 .team-pick-grid {
