@@ -1,0 +1,435 @@
+{
+  "jeopardy": {
+    "categories": [
+      {
+        "name": "YG Leaders",
+        "clues": [
+          {
+            "value": 200,
+            "question": "Before becoming a youth group leader, Taylor spent her high school years doing this form of dance.",
+            "answer": "What is ballet?",
+            "dailyDouble": false
+          },
+          {
+            "value": 400,
+            "question": "When he’s not hanging out with the youth group, Tristan works in this profession.",
+            "answer": "What is a lawyer?",
+            "dailyDouble": false
+          },
+          {
+            "value": 600,
+            "question": "Zach and Christie own two dogs of this famous breed.",
+            "answer": "What are Dalmatians?",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "“Indye” is actually a shortened version of this full name.",
+            "answer": "What is Independence?",
+            "dailyDouble": false
+          },
+          {
+            "value": 1000,
+            "question": "Ben Pflederer recently celebrated this major life event.",
+            "answer": "What is the birth of his son?",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Your Peers",
+        "clues": [
+          {
+            "value": 200,
+            "question": "Helen plays this sport competitively.",
+            "answer": "What is volleyball?",
+            "dailyDouble": false
+          },
+          {
+            "value": 400,
+            "question": "Leila Burke might be better than anyone else in this room at this skill.",
+            "answer": "What is drawing?",
+            "dailyDouble": false
+          },
+          {
+            "value": 600,
+            "question": "Alex and Camila called this European city home before recently moving here.",
+            "answer": "What is Madrid?",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "Phillip had a rough year after breaking this part of his body.",
+            "answer": "What is his leg? (knee also acceptable)",
+            "dailyDouble": false
+          },
+          {
+            "value": 1000,
+            "question": "Ben Spreen earned this prestigious achievement last year.",
+            "answer": "What is Eagle Scout?",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Bible",
+        "clues": [
+          {
+            "value": 200,
+            "question": "These are the first three words of the Bible.",
+            "answer": "What are “In the beginning”?",
+            "dailyDouble": false
+          },
+          {
+            "value": 400,
+            "question": "This shepherd boy defeated Goliath with a sling and a stone.",
+            "answer": "Who is David?",
+            "dailyDouble": false
+          },
+          {
+            "value": 600,
+            "question": "Jesus performed his first recorded miracle by doing this.",
+            "answer": "What is turning water into wine?",
+            "dailyDouble": true
+          },
+          {
+            "value": 800,
+            "question": "This is the final book of the Old Testament.",
+            "answer": "What is Malachi?",
+            "dailyDouble": false
+          },
+          {
+            "value": 1000,
+            "question": "The biblical name “Immanuel” has this meaning.",
+            "answer": "What is “God with us”?",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Movies",
+        "clues": [
+          {
+            "value": 200,
+            "question": "In the 2025 Minecraft movie, Jack Black plays this iconic blocky character.",
+            "answer": "Who is Steve?",
+            "dailyDouble": false
+          },
+          {
+            "value": 400,
+            "question": "The Odyssey stars this actor as the legendary Greek hero.",
+            "answer": "Who is Matt Damon?",
+            "dailyDouble": false
+          },
+          {
+            "value": 600,
+            "question": "Ariana Grande played Glinda opposite in this 2024 musical blockbuster.",
+            "answer": "What is Wicked?",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "In 2024’s Dune: Part Two, Timothée Chalamet returns as this central character.",
+            "answer": "Who is Paul Atreides?",
+            "dailyDouble": false
+          },
+          {
+            "value": 1000,
+            "question": "This anxious Toy Story character is always worried he’s not scary enough.",
+            "answer": "Who is Rex?",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Church History",
+        "clues": [
+          {
+            "value": 200,
+            "question": "The Protestant Reformation began during this century.",
+            "answer": "What is the 16th century? (or the 1500s)",
+            "dailyDouble": false
+          },
+          {
+            "value": 400,
+            "question": "Tradition says this apostle requested to be crucified upside down because he felt unworthy to die in the same manner as Jesus.",
+            "answer": "Who is Peter?",
+            "dailyDouble": false
+          },
+          {
+            "value": 600,
+            "question": "In 1517, this German monk famously published his Ninety-Five Theses.",
+            "answer": "Who is Martin Luther?",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "This French theologian became one of the leading figures of the Reformation and wrote Institutes of the Christian Religion.",
+            "answer": "Who is John Calvin?",
+            "dailyDouble": false
+          },
+          {
+            "value": 1000,
+            "question": "This British author wrote Mere Christianity and The Chronicles of Narnia.",
+            "answer": "Who is C.S. Lewis?",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Finish the Lyrics",
+        "clues": [
+          {
+            "value": 200,
+            "question": "Taylor Swift: “It’s me, hi…”",
+            "answer": "What is “I’m the problem, it’s me”?",
+            "dailyDouble": false
+          },
+          {
+            "value": 400,
+            "question": "Justin Bieber: “Is it too late now to say…”",
+            "answer": "What is “sorry”?",
+            "dailyDouble": false
+          },
+          {
+            "value": 600,
+            "question": "Benson Boone: “Please…”",
+            "answer": "What is “Stay”?",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "The Killers: “Coming out of my cage…”",
+            "answer": "What is “and I’ve been doing just fine”?",
+            "dailyDouble": false
+          },
+          {
+            "value": 1000,
+            "question": "The Backstreet Boys: “Tell me why…”",
+            "answer": "What is “ain’t nothing but a heartache”?",
+            "dailyDouble": false
+          }
+        ]
+      }
+    ]
+  },
+  "doubleJeopardy": {
+    "categories": [
+      {
+        "name": "Category 7",
+        "clues": [
+          {
+            "value": 400,
+            "question": "Placeholder clue for Category 7 at $400. Replace this with your question.",
+            "answer": "Placeholder answer for Category 7 $400.",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "Placeholder clue for Category 7 at $800. Replace this with your question.",
+            "answer": "Placeholder answer for Category 7 $800.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1200,
+            "question": "Placeholder clue for Category 7 at $1200. Replace this with your question.",
+            "answer": "Placeholder answer for Category 7 $1200.",
+            "dailyDouble": true
+          },
+          {
+            "value": 1600,
+            "question": "Placeholder clue for Category 7 at $1600. Replace this with your question.",
+            "answer": "Placeholder answer for Category 7 $1600.",
+            "dailyDouble": false
+          },
+          {
+            "value": 2000,
+            "question": "Placeholder clue for Category 7 at $2000. Replace this with your question.",
+            "answer": "Placeholder answer for Category 7 $2000.",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Category 8",
+        "clues": [
+          {
+            "value": 400,
+            "question": "Placeholder clue for Category 8 at $400. Replace this with your question.",
+            "answer": "Placeholder answer for Category 8 $400.",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "Placeholder clue for Category 8 at $800. Replace this with your question.",
+            "answer": "Placeholder answer for Category 8 $800.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1200,
+            "question": "Placeholder clue for Category 8 at $1200. Replace this with your question.",
+            "answer": "Placeholder answer for Category 8 $1200.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1600,
+            "question": "Placeholder clue for Category 8 at $1600. Replace this with your question.",
+            "answer": "Placeholder answer for Category 8 $1600.",
+            "dailyDouble": false
+          },
+          {
+            "value": 2000,
+            "question": "Placeholder clue for Category 8 at $2000. Replace this with your question.",
+            "answer": "Placeholder answer for Category 8 $2000.",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Category 9",
+        "clues": [
+          {
+            "value": 400,
+            "question": "Placeholder clue for Category 9 at $400. Replace this with your question.",
+            "answer": "Placeholder answer for Category 9 $400.",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "Placeholder clue for Category 9 at $800. Replace this with your question.",
+            "answer": "Placeholder answer for Category 9 $800.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1200,
+            "question": "Placeholder clue for Category 9 at $1200. Replace this with your question.",
+            "answer": "Placeholder answer for Category 9 $1200.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1600,
+            "question": "Placeholder clue for Category 9 at $1600. Replace this with your question.",
+            "answer": "Placeholder answer for Category 9 $1600.",
+            "dailyDouble": false
+          },
+          {
+            "value": 2000,
+            "question": "Placeholder clue for Category 9 at $2000. Replace this with your question.",
+            "answer": "Placeholder answer for Category 9 $2000.",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Category 10",
+        "clues": [
+          {
+            "value": 400,
+            "question": "Placeholder clue for Category 10 at $400. Replace this with your question.",
+            "answer": "Placeholder answer for Category 10 $400.",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "Placeholder clue for Category 10 at $800. Replace this with your question.",
+            "answer": "Placeholder answer for Category 10 $800.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1200,
+            "question": "Placeholder clue for Category 10 at $1200. Replace this with your question.",
+            "answer": "Placeholder answer for Category 10 $1200.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1600,
+            "question": "Placeholder clue for Category 10 at $1600. Replace this with your question.",
+            "answer": "Placeholder answer for Category 10 $1600.",
+            "dailyDouble": false
+          },
+          {
+            "value": 2000,
+            "question": "Placeholder clue for Category 10 at $2000. Replace this with your question.",
+            "answer": "Placeholder answer for Category 10 $2000.",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Category 11",
+        "clues": [
+          {
+            "value": 400,
+            "question": "Placeholder clue for Category 11 at $400. Replace this with your question.",
+            "answer": "Placeholder answer for Category 11 $400.",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "Placeholder clue for Category 11 at $800. Replace this with your question.",
+            "answer": "Placeholder answer for Category 11 $800.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1200,
+            "question": "Placeholder clue for Category 11 at $1200. Replace this with your question.",
+            "answer": "Placeholder answer for Category 11 $1200.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1600,
+            "question": "Placeholder clue for Category 11 at $1600. Replace this with your question.",
+            "answer": "Placeholder answer for Category 11 $1600.",
+            "dailyDouble": true
+          },
+          {
+            "value": 2000,
+            "question": "Placeholder clue for Category 11 at $2000. Replace this with your question.",
+            "answer": "Placeholder answer for Category 11 $2000.",
+            "dailyDouble": false
+          }
+        ]
+      },
+      {
+        "name": "Category 12",
+        "clues": [
+          {
+            "value": 400,
+            "question": "Placeholder clue for Category 12 at $400. Replace this with your question.",
+            "answer": "Placeholder answer for Category 12 $400.",
+            "dailyDouble": false
+          },
+          {
+            "value": 800,
+            "question": "Placeholder clue for Category 12 at $800. Replace this with your question.",
+            "answer": "Placeholder answer for Category 12 $800.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1200,
+            "question": "Placeholder clue for Category 12 at $1200. Replace this with your question.",
+            "answer": "Placeholder answer for Category 12 $1200.",
+            "dailyDouble": false
+          },
+          {
+            "value": 1600,
+            "question": "Placeholder clue for Category 12 at $1600. Replace this with your question.",
+            "answer": "Placeholder answer for Category 12 $1600.",
+            "dailyDouble": false
+          },
+          {
+            "value": 2000,
+            "question": "Placeholder clue for Category 12 at $2000. Replace this with your question.",
+            "answer": "Placeholder answer for Category 12 $2000.",
+            "dailyDouble": false
+          }
+        ]
+      }
+    ]
+  },
+  "finalJeopardy": {
+    "category": "Final Category",
+    "question": "Placeholder Final Jeopardy clue. Replace this with your question.",
+    "answer": "Placeholder Final Jeopardy answer."
+  }
+}
