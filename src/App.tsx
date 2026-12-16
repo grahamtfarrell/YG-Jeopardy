@@ -1,88 +1,166 @@
-import { Board } from "./components/Board";
-import { ClueOverlay } from "./components/ClueOverlay";
-import { DailyDoubleOverlay } from "./components/DailyDoubleOverlay";
-import { FinalJeopardy } from "./components/FinalJeopardy";
-import { HostBar } from "./components/HostBar";
-import { Scoreboard } from "./components/Scoreboard";
-import { useGameState } from "./hooks/useGameState";
+import { useEffect, useState } from "react";
+import { Display } from "./components/Display";
+import { Editor } from "./components/Editor";
+import { HostConsole } from "./components/HostConsole";
+import { HostControls } from "./components/HostControls";
+import { toggleFullscreen } from "./lib/hooks";
+import { unlockAudio } from "./lib/sound";
+import { SHORTCUTS, useHostKeys } from "./lib/useHostKeys";
+import { type Store, useStore } from "./state/store";
+
+type View = "solo" | "tv" | "host";
+
+function readView(): View {
+  const h = window.location.hash.replace("#", "");
+  return h === "tv" || h === "host" ? h : "solo";
+}
+
+function openWindow(view: "tv" | "host") {
+  const url = `${window.location.href.split("#")[0]}#${view}`;
+  return window.open(url, `ygj-${view}`, view === "tv" ? "popup,width=1280,height=760" : undefined);
+}
 
 export default function App() {
-  const gameState = useGameState();
-  const showingDdSetup =
-    Boolean(gameState.openClue?.isDailyDouble) &&
-    gameState.ddPhase !== null &&
-    gameState.ddPhase !== "clue";
-  const showingClue =
-    Boolean(gameState.openClue) &&
-    (!gameState.openClue?.isDailyDouble || gameState.ddPhase === "clue");
+  const store = useStore();
+  const [view, setView] = useState<View>(readView);
+  const [editing, setEditing] = useState(false);
+  const [help, setHelp] = useState(false);
+
+  useEffect(() => {
+    const onHash = () => setView(readView());
+    const unlock = () => unlockAudio();
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener("pointerdown", unlock);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("pointerdown", unlock);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title = view === "host" ? `Host · ${store.content.title}` : store.content.title;
+  }, [view, store.content.title]);
+
+  useHostKeys(store, () => setHelp((h) => !h), view !== "tv" && !editing);
+
+  if (view === "tv") return <TvView store={store} />;
+
+  const banner = store.fileUpdated && <UpdateBanner store={store} />;
+  if (editing)
+    return (
+      <>
+        {banner}
+        <Editor store={store} onDone={() => setEditing(false)} />
+      </>
+    );
+
+  const helpOverlay = (
+    <>
+      {banner}
+      {help && <Help onClose={() => setHelp(false)} />}
+    </>
+  );
+
+  if (view === "host") {
+    return (
+      <>
+        <HostConsole
+          store={store}
+          onEdit={() => setEditing(true)}
+          onHelp={() => setHelp(true)}
+          onOpenTv={() => openWindow("tv")}
+        />
+        {helpOverlay}
+      </>
+    );
+  }
 
   return (
-    <div className="app">
-      <HostBar
-        currentRound={gameState.currentRound}
-        onFullscreen={gameState.toggleFullscreen}
-        onNextRound={() =>
-          gameState.goToRound(
-            gameState.currentRound === "jeopardy" ? "doubleJeopardy" : "finalJeopardy",
-          )
-        }
-        onReset={gameState.resetGame}
-      />
+    <div className="solo">
+      <Display store={store} interactive sound editableScores />
+      <div className="dock">
+        <HostControls store={store} isPrivate={false} onEdit={() => setEditing(true)} onHelp={() => setHelp(true)} />
+        <button
+          className="btn ghost two-screens"
+          type="button"
+          title="Open a private host window with the answers. This window becomes the TV screen."
+          onClick={() => {
+            if (openWindow("host")) window.location.hash = "tv";
+          }}
+        >
+          🖥 Host screen
+        </button>
+      </div>
+      {helpOverlay}
+    </div>
+  );
+}
 
-      {gameState.currentRound === "finalJeopardy" ? (
-        <FinalJeopardy
-          data={gameState.game.finalJeopardy}
-          judgments={gameState.finalJudgments}
-          locked={gameState.finalWagersLocked}
-          onJudge={gameState.toggleFinalJudgment}
-          onLockWagers={gameState.lockFinalWagers}
-          onPhase={gameState.setFinalPhase}
-          onShowAnswer={gameState.setShowAnswer}
-          onWager={gameState.setFinalWager}
-          phase={gameState.finalPhase}
-          showAnswer={gameState.showAnswer}
-          teams={gameState.teams}
-          wagers={gameState.finalWagers}
-        />
-      ) : gameState.currentBoard ? (
-        <Board
-          board={gameState.currentBoard}
-          isCellUsed={gameState.isCellUsed}
-          onOpenCell={gameState.openCell}
-        />
-      ) : null}
+function TvView({ store }: { store: Store }) {
+  const [hint, setHint] = useState(true);
+  useEffect(() => {
+    const t = window.setTimeout(() => setHint(false), 9000);
+    return () => window.clearTimeout(t);
+  }, []);
+  return (
+    <div className="tv" onDoubleClick={toggleFullscreen} onClick={() => setHint(false)}>
+      <Display store={store} interactive={false} sound editableScores={false} />
+      {hint && (
+        <div className="tv-hint">
+          This is the TV screen. Drag it to the TV, then <strong>double-click</strong> for fullscreen (that also turns
+          on sound).
+        </div>
+      )}
+    </div>
+  );
+}
 
-      <Scoreboard onRename={gameState.renameTeam} teams={gameState.teams} />
+function UpdateBanner({ store }: { store: Store }) {
+  return (
+    <div className="update-banner" role="alert">
+      <span>
+        <strong>New clues are available</strong> (for example, the movie pictures). This browser is still showing an
+        older copy you edited.
+      </span>
+      <button className="btn primary" type="button" onClick={store.resetContentToFile}>
+        Load new clues
+      </button>
+      <button className="btn ghost" type="button" onClick={store.keepEdits}>
+        Keep my edits
+      </button>
+    </div>
+  );
+}
 
-      {showingDdSetup && gameState.openClue && gameState.ddPhase && gameState.ddPhase !== "clue" ? (
-        <DailyDoubleOverlay
-          clue={gameState.openClue}
-          maxWager={gameState.ddMaxWager}
-          onCancel={gameState.backDailyDouble}
-          onConfirmWager={gameState.confirmDdWager}
-          onContinueSplash={gameState.advanceDdSplash}
-          onPickTeam={gameState.setDdTeam}
-          phase={gameState.ddPhase}
-          teamIndex={gameState.ddTeamIndex}
-          teams={gameState.teams}
-        />
-      ) : null}
-
-      {showingClue && gameState.openClue ? (
-        <ClueOverlay
-          clue={gameState.openClue}
-          dailyDoubleTeamIndex={gameState.ddTeamIndex}
-          dailyDoubleWager={gameState.ddWager}
-          judgments={gameState.judgments}
-          onCancel={gameState.cancelOpenClue}
-          onCorrect={gameState.markCorrect}
-          onNobody={gameState.nobody}
-          onShowAnswer={gameState.setShowAnswer}
-          onWrong={gameState.toggleWrong}
-          showAnswer={gameState.showAnswer}
-          teams={gameState.teams}
-        />
-      ) : null}
+function Help({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <h2>Host cheat sheet</h2>
+        <table className="shortcuts">
+          <tbody>
+            {SHORTCUTS.map(([k, d]) => (
+              <tr key={k}>
+                <td>
+                  <kbd>{k}</kbd>
+                </td>
+                <td>{d}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <ul className="tips">
+          <li>Team numbers follow the scoreboard, left to right.</li>
+          <li>A wrong answer subtracts the clue's value and lets the other teams try.</li>
+          <li>Made a mistake? Undo walks back any step, or click a score to fix it.</li>
+          <li>
+            <strong>Host screen</strong> opens a private window with the answers, and this window becomes the TV.
+          </li>
+        </ul>
+        <button className="btn primary" onClick={onClose} type="button">
+          Got it
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,47 +1,81 @@
 # Youth Group Jeopardy
 
-A fullscreen Jeopardy board for screen-sharing to a TV. Click cells as students call them, mark answers right or wrong on the same page, and keep four team scores on the board.
+A Jeopardy-style quiz board for youth group nights. Put it on the TV, run it from your laptop.
 
-## Run it
+## Play it (no setup)
 
-```bash
-npm install
-npm run dev
-```
+1. Run `npm run build` once (or grab `dist/index.html` from whoever built it).
+2. Double-click **`dist/index.html`**. It opens in your browser and works offline. Chrome works best.
 
-Open the local URL, click **Fullscreen**, and share that tab to the TV.
+For development, `npm install` then `npm run dev`.
 
-## How to play
+## Two ways to run a game
 
-1. Rename the four teams by clicking their names on the scoreboard.
-2. A student calls a cell (for example, “Category 3 for 400”). Click that box.
-3. The first hand up is the team you mark **Correct** or **Wrong**.
-   - **Correct** adds the money and returns to the board.
-   - **Wrong** subtracts the money and locks that team out of this clue so another team can try.
-   - **No one** closes the clue if nobody gets it.
-   - **Show answer** is off until you want it on the TV.
-4. Daily Doubles: pick the team that called the cell, type their wager, then judge only that team.
-5. Use **Double Jeopardy** and **Final Jeopardy** when you are ready. Final Jeopardy wagers are masked on screen. After you lock them, show the clue and mark each team right or wrong.
+**One screen (simplest).** Mirror your laptop to the TV. The board fills the screen and a slim
+control bar sits along the bottom. Answers never show until you press **Show answer**.
 
-Scores and used cells are saved in the browser. **Reset** starts a fresh game.
+**Two screens (recommended).** Click **🖥 Host screen** in the control bar. That window becomes
+the TV screen (drag it to the TV, double-click for fullscreen), and a private **host window**
+opens on your laptop with the answer to every clue, the Daily Double spots, and the wagers. Both
+windows stay in sync on their own.
 
-## Replace the placeholder clues
+## Running a clue
 
-Edit [`src/data/game.json`](src/data/game.json). Keep **6 categories** and **5 clues** in each round so the grid stays the same.
+| Key | What it does |
+| --- | --- |
+| `1`–`6` | That team got it right (adds the money, back to the board) |
+| `Shift` + `1`–`6` | That team got it wrong (subtracts, locks them out; press again to undo) |
+| `Space` | Show / hide the answer |
+| `Enter` or `N` | Close the clue (nobody got it) |
+| `Esc` | Put the clue back (opened by mistake) |
+| `T` | Start the countdown timer |
+| `⌘Z` / `Ctrl+Z` | Undo anything |
+| `M` / `F` / `?` | Mute / fullscreen / cheat sheet |
 
-- Jeopardy values: `$200, $400, $600, $800, $1000`
-- Double Jeopardy values: `$400, $800, $1200, $1600, $2000`
-- Set `"dailyDouble": true` on any clue (round 1 currently has Daily Doubles on Movies $200 and Finish the Lyrics $600)
+Team numbers go left to right on the scoreboard. Click any score to fix it by hand.
 
-Each clue looks like:
+- **Daily Doubles:** pick the team, type their wager (or **All in**), then judge only that team.
+- **Final round:** teams at $0 or less automatically wager $0. Type each team's wager on the host
+  screen (it stays hidden from the TV), show the clue, run the timer, then judge each team. Each
+  result appears on the TV as you mark it.
+- **Winner:** confetti and final standings. **New game** keeps the team names.
+
+## Editing clues
+
+Click **✎ Edit clues**. Everything saves in the browser as you type.
+
+- 1–4 rounds, any number of categories (up to 8) and rows (up to 7), plus an optional Final.
+- **Set values** fills a round's dollar amounts from the top-row value.
+- **🎲 Shuffle** hides Daily Doubles in random spots (1 in round one, 2 after that; never the top row).
+- **🖼** adds a picture to a clue (a link, or a file from your computer).
+- The editor warns you about empty, placeholder, or answerless clues.
+- **Export…** saves the game to a `.json` file, and **Import…** loads one (the old v1 format works too).
+
+The starting clues come from [`src/data/game.json`](src/data/game.json). If you change that file
+and haven't edited in the app, the game picks up the change on its own. If you have edited in the
+app, use **Load game.json** in the editor to switch back to the file.
+
+## Clue file format
 
 ```json
 {
-  "value": 200,
-  "question": "Your clue text",
-  "answer": "What is ...?",
-  "dailyDouble": false
+  "title": "Youth Group Jeopardy",
+  "timerSeconds": 10,
+  "finalTimerSeconds": 30,
+  "rounds": [
+    {
+      "name": "Jeopardy",
+      "categories": [
+        {
+          "name": "Bible",
+          "clues": [
+            { "value": 200, "clue": "Shown on the TV", "answer": "What is ...?" },
+            { "value": 400, "clue": "...", "answer": "...", "dailyDouble": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "final": { "category": "Books of the Bible", "clue": "...", "answer": "..." }
 }
 ```
-
-After you change the file, the dev server reloads on its own.

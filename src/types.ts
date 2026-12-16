@@ -1,8 +1,12 @@
+// ---------- Game content (what you edit) ----------
+
 export type Clue = {
   value: number;
-  question: string;
+  clue: string;
   answer: string;
   dailyDouble?: boolean;
+  /** Optional picture shown with the clue (a URL or a pasted data: image). */
+  image?: string;
 };
 
 export type Category = {
@@ -10,67 +14,85 @@ export type Category = {
   clues: Clue[];
 };
 
-export type RoundBoard = {
+export type Round = {
+  name: string;
   categories: Category[];
 };
 
-export type FinalJeopardyData = {
+export type FinalRound = {
   category: string;
-  question: string;
+  clue: string;
   answer: string;
+  image?: string;
 };
 
-export type GameData = {
-  jeopardy: RoundBoard;
-  doubleJeopardy: RoundBoard;
-  finalJeopardy: FinalJeopardyData;
+export type GameContent = {
+  title: string;
+  /** Seconds on the clue timer. 0 hides the timer. */
+  timerSeconds: number;
+  /** Seconds teams get to write their Final answer. 0 hides the timer. */
+  finalTimerSeconds: number;
+  rounds: Round[];
+  final: FinalRound | null;
 };
 
-export type RoundKey = "jeopardy" | "doubleJeopardy";
+// ---------- Live game state (what happens during play) ----------
 
-export type GameRound = RoundKey | "finalJeopardy";
+export type Judgment = "correct" | "wrong" | null;
 
 export type Team = {
   name: string;
   score: number;
 };
 
-export type Judgment = "correct" | "wrong" | null;
+export type CellRef = { r: number; c: number; q: number };
 
-export type OpenClue = {
-  round: RoundKey;
-  categoryIndex: number;
-  clueIndex: number;
-  categoryName: string;
-  value: number;
-  question: string;
-  answer: string;
-  isDailyDouble: boolean;
+export type DDStep = "splash" | "team" | "wager" | "live";
+
+export type ActiveClue = CellRef & {
+  dd: null | { step: DDStep; team: number | null; wager: number | null };
+  judgments: Judgment[];
+  revealed: boolean;
+  timerEndsAt: number | null;
 };
 
-export type DailyDoublePhase = "splash" | "team" | "wager" | "clue";
+export type FinalStep = "category" | "wagers" | "clue" | "judge";
 
-export type FinalPhase = "category" | "wagers" | "clue";
+export type FinalState = {
+  step: FinalStep;
+  wagers: (number | null)[];
+  judgments: Judgment[];
+  showAnswer: boolean;
+  timerEndsAt: number | null;
+};
 
-export function cellKey(round: RoundKey, categoryIndex: number, clueIndex: number): string {
-  return `${round}:${categoryIndex}:${clueIndex}`;
-}
+export type Stage = "lobby" | "round" | "final" | "winner";
 
-export function roundMaxValue(round: RoundKey): number {
-  return round === "jeopardy" ? 1000 : 2000;
-}
+export type FxKind =
+  | "none"
+  | "open"
+  | "dd"
+  | "correct"
+  | "wrong"
+  | "reveal"
+  | "round"
+  | "final"
+  | "timer"
+  | "adjust"
+  | "win";
 
-export function maxDailyDoubleWager(score: number, round: RoundKey): number {
-  return Math.max(score, roundMaxValue(round));
-}
+/** A one-shot effect (sound / animation). Each screen plays it once when `id` changes. */
+export type Fx = { kind: FxKind; id: number; team?: number; delta?: number };
 
-export function maxFinalWager(score: number): number {
-  return Math.max(0, score);
-}
+export type GameState = {
+  stage: Stage;
+  roundIndex: number;
+  teams: Team[];
+  used: string[];
+  clue: ActiveClue | null;
+  final: FinalState;
+  fx: Fx;
+  muted: boolean;
+};
 
-export function formatMoney(amount: number): string {
-  const abs = Math.abs(amount);
-  const formatted = abs.toLocaleString("en-US");
-  if (amount < 0) return `-$${formatted}`;
-  return `$${formatted}`;
-}
+export const cellKey = ({ r, c, q }: CellRef) => `${r}:${c}:${q}`;
