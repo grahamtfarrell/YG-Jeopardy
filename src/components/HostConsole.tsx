@@ -11,13 +11,14 @@ type Props = {
   onEdit: () => void;
   onHelp: () => void;
   onOpenTv: () => void;
+  onExit: () => void;
 };
 
 /**
  * The host's private screen (laptop). Shows answers and Daily Double spots.
  * The TV window mirrors every action automatically.
  */
-export function HostConsole({ store, onEdit, onHelp, onOpenTv }: Props) {
+export function HostConsole({ store, onEdit, onHelp, onOpenTv, onExit }: Props) {
   const { game, content, dispatch } = store;
   const [scoreFor, setScoreFor] = useState<number | null>(null);
   const round = content.rounds[game.roundIndex];
@@ -44,6 +45,14 @@ export function HostConsole({ store, onEdit, onHelp, onOpenTv }: Props) {
             ✎ Edit clues
           </button>
           <ResetMenu store={store} />
+          <button
+            className="btn ghost"
+            onClick={onExit}
+            type="button"
+            title="Go back to the normal one-screen view (board + control bar). The game keeps going."
+          >
+            ✕ Exit host screen
+          </button>
         </div>
       </header>
 
